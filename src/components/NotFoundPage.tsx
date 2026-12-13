@@ -8,7 +8,16 @@ interface NotFoundPageProps {
 export function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
   const beamRef = useRef<HTMLDivElement>(null);
   const crosshairRef = useRef<HTMLDivElement>(null);
-  const baseHref = (import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/');
+  const rawBase = import.meta.env.BASE_URL ?? '/';
+  const baseHref = rawBase.startsWith('/')
+    ? rawBase.endsWith('/')
+      ? rawBase
+      : `${rawBase}/`
+    : typeof window !== 'undefined' &&
+        (window.location.pathname === '/Interior-Scoop' ||
+          window.location.pathname.startsWith('/Interior-Scoop/'))
+      ? '/Interior-Scoop/'
+      : '/';
 
   // Set 404 document title + robots noindex while this view is mounted
   useEffect(() => {

@@ -33,7 +33,16 @@ const NotFoundPage = lazy(() =>
 
 function getAppBasePath(): string {
   const raw = import.meta.env.BASE_URL ?? '/';
-  return raw.endsWith('/') ? raw : `${raw}/`;
+  if (raw.startsWith('/')) {
+    return raw.endsWith('/') ? raw : `${raw}/`;
+  }
+  if (typeof window !== 'undefined') {
+    const p = window.location.pathname;
+    if (p === '/Interior-Scoop' || p.startsWith('/Interior-Scoop/')) {
+      return '/Interior-Scoop/';
+    }
+  }
+  return '/';
 }
 
 function isKnownHomePath(pathname: string): boolean {
@@ -43,6 +52,9 @@ function isKnownHomePath(pathname: string): boolean {
     pathname === '/' ||
     pathname === '/index.html' ||
     pathname === '' ||
+    pathname === '/Interior-Scoop' ||
+    pathname === '/Interior-Scoop/' ||
+    pathname === '/Interior-Scoop/index.html' ||
     pathname === base ||
     pathname === baseNoSlash ||
     pathname === `${base}index.html`

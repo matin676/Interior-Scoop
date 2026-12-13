@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 
 export function resolvePublicAsset(assetPath: string): string {
-  const base = (import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/');
+  const rawBase = import.meta.env.BASE_URL ?? '/';
+  const normalizedBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   const clean = assetPath.replace(/^\/+/, '');
-  return `${base}${clean}`;
+  return `${normalizedBase}${clean}`.replace(/([^:]\/)\/+/g, '$1');
 }
 
 /**

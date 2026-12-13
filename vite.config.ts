@@ -6,16 +6,19 @@ const env = (
   globalThis as { process?: { env?: Record<string, string | undefined> } }
 ).process?.env;
 const isGitHubActions = env?.GITHUB_ACTIONS === 'true';
-const repoBase = isGitHubActions ? '/Interior-Scoop/' : '/';
+const repoBase = isGitHubActions ? '/Interior-Scoop/' : './';
 
 function githubPagesHtmlPlugin(baseUrl: string): Plugin {
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+
   return {
     name: 'interior-scoop-github-pages-html',
     transformIndexHtml(html) {
       return html
-        .replace('href="/favicon.svg"', `href="${baseUrl}favicon.svg"`)
-        .replace('href="/favicon.svg"', `href="${baseUrl}favicon.svg"`)
-        .replace('href="/llms.txt"', `href="${baseUrl}llms.txt"`);
+        .replaceAll('href="./favicon.svg"', `href="${normalizedBase}favicon.svg"`)
+        .replaceAll('href="/favicon.svg"', `href="${normalizedBase}favicon.svg"`)
+        .replaceAll('href="./llms.txt"', `href="${normalizedBase}llms.txt"`)
+        .replaceAll('href="/llms.txt"', `href="${normalizedBase}llms.txt"`);
     },
   };
 }
