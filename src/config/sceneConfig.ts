@@ -1,10 +1,16 @@
 import * as THREE from 'three';
 
-export function resolvePublicAsset(assetPath: string): string {
+export function resolvePublicAsset(
+  assetPath: string,
+  cacheBust: string = typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : ''
+): string {
   const rawBase = import.meta.env.BASE_URL ?? '/';
   const normalizedBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   const clean = assetPath.replace(/^\/+/, '');
-  return `${normalizedBase}${clean}`.replace(/([^:]\/)\/+/g, '$1');
+  const url = `${normalizedBase}${clean}`.replace(/([^:]\/)\/+/g, '$1');
+  if (!cacheBust) return url;
+  const sep = url.includes('?') ? '&' : '?';
+  return `${url}${sep}v=${encodeURIComponent(cacheBust)}`;
 }
 
 /**

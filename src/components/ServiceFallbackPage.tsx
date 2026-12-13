@@ -201,18 +201,52 @@ export function ServiceFallbackPage({
       <header style={{ ...styles.container, ...styles.header }}>
         <a href="https://interiorscoop.com" style={styles.brand}>
           <svg
-            width="24"
-            height="24"
+            width="26"
+            height="26"
             viewBox="0 0 64 64"
             aria-hidden="true"
             style={{ flexShrink: 0 }}
           >
+            <rect width="64" height="64" rx="16" fill="#F7F4EE" />
             <path
-              d="M12 53V28a20 20 0 0 1 40 0v25H40V29a8 8 0 0 0-16 0v24H12z"
-              fill="#9A5B3C"
+              d="M15 50V29a17 17 0 0 1 34 0v21h-8.5V29a8.5 8.5 0 0 0-17 0v21H15z"
+              fill="#B85D3B"
             />
-            <circle cx="32" cy="30" r="5.5" fill="#E3AF73" />
-            <rect x="8" y="49" width="48" height="6" rx="3" fill="#B5754D" />
+            <line
+              x1="19"
+              y1="22"
+              x2="19"
+              y2="50"
+              stroke="#1E1B18"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+            <line
+              x1="11"
+              y1="50"
+              x2="53"
+              y2="50"
+              stroke="#1E1B18"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <line
+              x1="32"
+              y1="12"
+              x2="32"
+              y2="27"
+              stroke="#1E1B18"
+              strokeWidth="2.75"
+              strokeLinecap="round"
+            />
+            <circle cx="32" cy="30.5" r="4.5" fill="#C46A47" />
+            <path
+              d="M24 39.5a9.5 9.5 0 0 0 16 0"
+              fill="none"
+              stroke="#C46A47"
+              strokeWidth="4.25"
+              strokeLinecap="round"
+            />
           </svg>
           <span>
             Interior<span style={{ color: '#8E5438' }}>Scoop</span>
