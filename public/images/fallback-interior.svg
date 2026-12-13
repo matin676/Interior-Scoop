@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Warm plaster and oak architectural interior placeholder">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="55%" stop-color="#F1EBE0"/>
+      <stop offset="100%" stop-color="#E4DACB"/>
+    </linearGradient>
+    <linearGradient id="sunBeam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#E8C69F" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9CBB8"/>
+      <stop offset="100%" stop-color="#C8B69F"/>
+    </linearGradient>
+    <linearGradient id="walnutGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6E523D"/>
+      <stop offset="100%" stop-color="#533B2A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Plaster Wall -->
+  <rect width="1200" height="620" fill="url(#wallGrad)"/>
+
+  <!-- Architectural Recessed Arch Alcove -->
+  <path d="M 380 620 L 380 280 A 220 220 0 0 1 820 280 L 820 620 Z" fill="#EAE2D3" stroke="#1C1B19" stroke-opacity="0.1" stroke-width="2"/>
+  <path d="M 410 620 L 410 285 A 190 190 0 0 1 790 285 L 790 620 Z" fill="#E3D9C7"/>
+
+  <!-- Diagonal Daylight Beam -->
+  <polygon points="180,0 560,0 980,900 500,900" fill="url(#sunBeam)"/>
+
+  <!-- Honed Travertine Floor -->
+  <rect y="620" width="1200" height="280" fill="url(#floorGrad)"/>
+  <line x1="0" y1="620" x2="1200" y2="620" stroke="#1C1B19" stroke-opacity="0.14" stroke-width="2"/>
+
+  <!-- Walnut Architectural Credenza / Bench -->
+  <rect x="330" y="545" width="540" height="58" rx="10" fill="url(#walnutGrad)"/>
+  <rect x="358" y="603" width="22" height="32" rx="4" fill="#443022"/>
+  <rect x="820" y="603" width="22" height="32" rx="4" fill="#443022"/>
+
+  <!-- Tactile Oatmeal Cushion & Terracotta Vessel -->
+  <rect x="360" y="518" width="320" height="27" rx="12" fill="#EFEBE2" stroke="#1C1B19" stroke-opacity="0.08" stroke-width="1.5"/>
+  <path d="M 755 545 C 742 545 735 524 743 498 C 748 482 756 476 768 476 C 780 476 788 482 793 498 C 801 524 794 545 781 545 Z" fill="#A46A46"/>
+  <circle cx="600" cy="182" r="24" fill="#A46A46" fill-opacity="0.22"/>
+  <circle cx="600" cy="182" r="9" fill="#A46A46"/>
+
+  <!-- Subtle Studio Watermark -->
+  <text x="600" y="795" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#1C1B19" fill-opacity="0.58" letter-spacing="2">INTERIOR SCOOP</text>
+</svg>

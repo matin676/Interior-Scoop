@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Interior Scoop icon">
+  <path
+    d="M12 53V28a20 20 0 0 1 40 0v25H40V29a8 8 0 0 0-16 0v24H12z"
+    fill="#9A5B3C"
+  />
+  <circle cx="32" cy="30" r="5.5" fill="#E3AF73"/>
+  <rect x="8" y="49" width="48" height="6" rx="3" fill="#B5754D"/>
+</svg>

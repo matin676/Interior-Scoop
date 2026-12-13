@@ -1,0 +1,33 @@
+# Interior Scoop
+
+> Interior Scoop is an interior design studio crafting warm, functional homes, apartments, villas, and modern workspaces - handling consultation, 3D concept design, material selection, carpentry, lighting, and complete turnkey handover.
+
+## Studio Details & Contact
+
+- [Official Website](https://interiorscoop.com/): Full studio portfolio, interactive daylight lighting study, service breakdown, and enquiry form.
+- [Email Studio](mailto:hello@interiorscoop.com): Direct enquiry contact (`hello@interiorscoop.com`), answered within 24 hours (`Mon – Sat, 10:00 AM – 7:00 PM`).
+- [AI Resource Catalog](https://interiorscoop.com/ai-catalog.json): Machine-readable Agentic Resource Discovery (ARD) manifest for Interior Scoop capabilities.
+- [XML Sitemap](https://interiorscoop.com/sitemap.xml): Canonical site index.
+
+## Core Interior Design Services
+
+- [01. Living Room](https://interiorscoop.com/#services): Inviting layouts, layered lighting and furniture made for gathering.
+- [02. Bedroom](https://interiorscoop.com/#services): Restful retreats with smart storage and soothing palettes.
+- [03. Kitchen](https://interiorscoop.com/#services): Modular kitchens that balance workflow, storage and style.
+- [04. Dining](https://interiorscoop.com/#services): Statement dining spaces for everyday meals and celebrations.
+- [05. Office](https://interiorscoop.com/#services): Productive, inspiring workspaces for teams of every size.
+
+## Featured Projects
+
+- [Reading Nook](https://interiorscoop.com/#portfolio): Cushioned window bench with hidden storage drawers and warm oak shelving (`Apartment`).
+- [Sunlit Corner Living Room](https://interiorscoop.com/#portfolio): Airy, clutter-free apartment living space welcoming afternoon sunlight (`Apartment`).
+- [Mid-Century Accent Apartment](https://interiorscoop.com/#portfolio): Warm teak paneling, family-friendly upholstery, and generous closed storage (`Apartment`).
+- [Calm Greys Master Bedroom](https://interiorscoop.com/#portfolio): Soft stone-grey suite with wooden wardrobes, blackout drapery, and bedside reading sconces (`Apartment`).
+- [Classic Luxe Suite Villa](https://interiorscoop.com/#portfolio): Garden villa with refined wall paneling, custom walnut dressers, and soft brass accents (`Villa`).
+
+## Page Sections & Studio Track Record
+
+- [About Interior Scoop](https://interiorscoop.com/#about): 250+ projects completed, 12 years of experience, 40 design experts, and 98% happy clients.
+- [How We Work](https://interiorscoop.com/#process): Four-stage transparent workflow - 01 Consultation, 02 Concept & 3D, 03 Execution, 04 Handover.
+- [Client Testimonials](https://interiorscoop.com/#testimonials): Verified client feedback across 3BHK apartments, villas, and startup offices.
+- [Book a Consultation](https://interiorscoop.com/#contact): Free design consultation request form for Full Home Interior, Living Room, Bedroom, Modular Kitchen, and Office / Commercial projects.

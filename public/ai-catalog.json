@@ -1,0 +1,51 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Interior Scoop",
+    "identifier": "did:web:interiorscoop.com",
+    "documentationUrl": "https://interiorscoop.com/llms.txt",
+    "logoUrl": "https://interiorscoop.com/favicon.svg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:interiorscoop.com:catalog:studio",
+      "displayName": "Interior Scoop Portfolio & Services",
+      "type": "application/ai-catalog+json",
+      "url": "https://interiorscoop.com/",
+      "description": "End-to-end residential and commercial interior design studio covering living rooms, bedrooms, modular kitchens, dining rooms, and offices (250+ projects completed, 12 years experience, 40 design experts, 98% client satisfaction).",
+      "tags": [
+        "interior-design",
+        "residential",
+        "commercial",
+        "modular-kitchen",
+        "turnkey"
+      ],
+      "capabilities": [
+        "Consultation",
+        "ConceptAnd3D",
+        "TurnkeyExecution",
+        "CustomFurniture",
+        "Handover"
+      ],
+      "representativeQueries": [
+        "interior design studio for 3BHK apartments and villas",
+        "modular kitchen and living room interior designers",
+        "book a free interior design consultation with Interior Scoop",
+        "office and startup workspace interior design portfolio"
+      ]
+    },
+    {
+      "identifier": "urn:air:interiorscoop.com:docs:llms",
+      "displayName": "Interior Scoop Studio Guide (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://interiorscoop.com/llms.txt",
+      "description": "Structured Markdown summary of Interior Scoop services, featured projects, process stages, and contact details for AI assistants.",
+      "tags": ["llms-txt", "documentation", "services", "projects"],
+      "capabilities": ["StudioOverview", "ServiceDirectory", "ProjectIndex"],
+      "representativeQueries": [
+        "what services does Interior Scoop offer",
+        "Interior Scoop contact email and studio hours"
+      ]
+    }
+  ]
+}
