@@ -1,23 +1,23 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Check, Clock, Globe, Mail } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, Check, Clock, Globe, Mail } from "lucide-react";
 import {
   PROJECT_TYPE_OPTIONS,
   type ProjectEnquiryType,
-} from '../data/projects';
-import { useStudioStore } from '../hooks/useScrollStore';
+} from "../data/projects";
+import { useStudioStore } from "../hooks/useScrollStore";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function sanitizeFormText(raw: string, maxLength: number): string {
   return raw
-    .replace(/[\u0000-\u001F\u007F<>]/g, '')
+    .replace(/[\u0000-\u001F\u007F<>]/g, "")
     .trim()
     .slice(0, maxLength);
 }
 
-type FieldKey = 'name' | 'phone' | 'email' | 'message';
+type FieldKey = "name" | "phone" | "email" | "message";
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
 export function ContactSection() {
@@ -26,15 +26,15 @@ export function ContactSection() {
 
   const selectedEnquiryType = useStudioStore((s) => s.selectedEnquiryType);
   const setSelectedEnquiryType = useStudioStore(
-    (s) => s.setSelectedEnquiryType
+    (s) => s.setSelectedEnquiryType,
   );
   const enquiryFocusSignal = useStudioStore((s) => s.enquiryFocusSignal);
   const prefersReducedMotion = useStudioStore((s) => s.prefersReducedMotion);
 
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -43,7 +43,7 @@ export function ContactSection() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const blocks = section.querySelectorAll('[data-contact-reveal]');
+    const blocks = section.querySelectorAll("[data-contact-reveal]");
     if (!blocks.length) return;
 
     if (prefersReducedMotion) {
@@ -60,14 +60,14 @@ export function ContactSection() {
           opacity: 1,
           duration: 0.75,
           stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform',
+          ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: section,
-            start: 'top 82%',
+            start: "top 82%",
             once: true,
           },
-        }
+        },
       );
     }, section);
 
@@ -105,16 +105,17 @@ export function ContactSection() {
     const errors: FieldErrors = {};
 
     if (trimmedName.length < 2) {
-      errors.name = 'Please enter your full name.';
+      errors.name = "Please enter your full name.";
     }
     if (!/^[+\d\s()-]{7,20}$/.test(trimmedPhone)) {
-      errors.phone = 'Enter a valid phone number (7–20 digits).';
+      errors.phone = "Enter a valid phone number (7–20 digits).";
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      errors.email = 'Enter a valid email address.';
+      errors.email = "Enter a valid email address.";
     }
     if (trimmedMessage.length < 8) {
-      errors.message = 'Share a few details about your space (at least 8 characters).';
+      errors.message =
+        "Share a few details about your space (at least 8 characters).";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -168,38 +169,53 @@ export function ContactSection() {
                 className="group px-5 py-4 flex items-center justify-between gap-4 hover:bg-[#FAF7F2]/80 transition-colors"
               >
                 <div className="flex items-center gap-3 font-mono-spec text-[10px] uppercase tracking-[0.18em] text-[#1C1B19]/70">
-                  <Mail className="w-3.5 h-3.5 text-[#8E5438]" aria-hidden="true" />
+                  <Mail
+                    className="w-3.5 h-3.5 text-[#8E5438]"
+                    aria-hidden="true"
+                  />
                   <span>EMAIL</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-medium text-[#1C1B19] group-hover:text-[#8E5438] transition-colors">
                     hello@interiorscoop.com
                   </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1C1B19]/45 group-hover:text-[#8E5438] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 text-[#1C1B19]/45 group-hover:text-[#8E5438] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    aria-hidden="true"
+                  />
                 </div>
               </a>
 
               <a
-                href="https://www.interiorscoop.com"
+                href="https://interiorscoop.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group px-5 py-4 flex items-center justify-between gap-4 hover:bg-[#FAF7F2]/80 transition-colors"
               >
                 <div className="flex items-center gap-3 font-mono-spec text-[10px] uppercase tracking-[0.18em] text-[#1C1B19]/70">
-                  <Globe className="w-3.5 h-3.5 text-[#8E5438]" aria-hidden="true" />
+                  <Globe
+                    className="w-3.5 h-3.5 text-[#8E5438]"
+                    aria-hidden="true"
+                  />
                   <span>WEBSITE</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-medium text-[#1C1B19] group-hover:text-[#8E5438] transition-colors">
                     www.interiorscoop.com
                   </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1C1B19]/45 group-hover:text-[#8E5438] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 text-[#1C1B19]/45 group-hover:text-[#8E5438] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    aria-hidden="true"
+                  />
                 </div>
               </a>
 
               <div className="px-5 py-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 font-mono-spec text-[10px] uppercase tracking-[0.18em] text-[#1C1B19]/70">
-                  <Clock className="w-3.5 h-3.5 text-[#8E5438]" aria-hidden="true" />
+                  <Clock
+                    className="w-3.5 h-3.5 text-[#8E5438]"
+                    aria-hidden="true"
+                  />
                   <span>HOURS</span>
                 </div>
                 <span className="text-sm font-medium text-[#1C1B19]">
@@ -211,7 +227,10 @@ export function ContactSection() {
         </div>
 
         {/* Right Tactile Enquiry Form */}
-        <div data-contact-reveal className="lg:col-span-7 rounded-3xl bg-[#EFEAE2]/60 hairline-border p-6 sm:p-10 min-h-105 flex flex-col justify-center">
+        <div
+          data-contact-reveal
+          className="lg:col-span-7 rounded-3xl bg-[#EFEAE2]/60 hairline-border p-6 sm:p-10 min-h-105 flex flex-col justify-center"
+        >
           {submitted ? (
             <div className="py-8 text-center space-y-4">
               <div className="w-12 h-12 rounded-full bg-[#8E5438] text-[#FAF7F2] flex items-center justify-center mx-auto shadow-xs">
@@ -224,14 +243,14 @@ export function ContactSection() {
                 Thank you, {name.trim()}
               </h3>
               <p className="text-sm text-[#1C1B19]/78 max-w-md mx-auto leading-relaxed">
-                Our design team has received your{' '}
+                Our design team has received your{" "}
                 <span className="font-medium text-[#1C1B19]">
                   {selectedEnquiryType}
-                </span>{' '}
-                enquiry and will reach out to{' '}
+                </span>{" "}
+                enquiry and will reach out to{" "}
                 <span className="font-medium text-[#1C1B19]">
                   {email.trim()}
-                </span>{' '}
+                </span>{" "}
                 within 24 hours.
               </p>
               <div className="pt-2">
@@ -239,10 +258,10 @@ export function ContactSection() {
                   type="button"
                   onClick={() => {
                     setSubmitted(false);
-                    setName('');
-                    setPhone('');
-                    setEmail('');
-                    setMessage('');
+                    setName("");
+                    setPhone("");
+                    setEmail("");
+                    setMessage("");
                     setFieldErrors({});
                   }}
                   className="inline-flex items-center px-6 py-3 rounded-full bg-[#2B231D] text-[#FAF7F2] font-mono-spec text-[10px] uppercase tracking-[0.14em] hover:bg-[#8E5438] transition-colors cursor-pointer"
@@ -272,13 +291,13 @@ export function ContactSection() {
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
-                      clearFieldError('name');
+                      clearFieldError("name");
                     }}
                     placeholder="Ananya Sharma"
                     className={`w-full px-4 py-3 rounded-2xl bg-[#FAF7F2] border text-sm text-[#1C1B19] placeholder:text-[#1C1B19]/72 transition-all focus:outline-none focus:ring-2 focus:ring-[#8E5438]/25 focus:border-[#8E5438] ${
                       fieldErrors.name
-                        ? 'border-[#8E5438]'
-                        : 'border-[#1C1B19]/12'
+                        ? "border-[#8E5438]"
+                        : "border-[#1C1B19]/12"
                     }`}
                   />
                   {fieldErrors.name && (
@@ -308,13 +327,13 @@ export function ContactSection() {
                     value={phone}
                     onChange={(e) => {
                       setPhone(e.target.value);
-                      clearFieldError('phone');
+                      clearFieldError("phone");
                     }}
                     placeholder="+91 98765 43210"
                     className={`w-full px-4 py-3 rounded-2xl bg-[#FAF7F2] border text-sm text-[#1C1B19] placeholder:text-[#1C1B19]/72 transition-all focus:outline-none focus:ring-2 focus:ring-[#8E5438]/25 focus:border-[#8E5438] ${
                       fieldErrors.phone
-                        ? 'border-[#8E5438]'
-                        : 'border-[#1C1B19]/12'
+                        ? "border-[#8E5438]"
+                        : "border-[#1C1B19]/12"
                     }`}
                   />
                   {fieldErrors.phone && (
@@ -346,13 +365,13 @@ export function ContactSection() {
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
-                      clearFieldError('email');
+                      clearFieldError("email");
                     }}
                     placeholder="you@domain.com"
                     className={`w-full px-4 py-3 rounded-2xl bg-[#FAF7F2] border text-sm text-[#1C1B19] placeholder:text-[#1C1B19]/72 transition-all focus:outline-none focus:ring-2 focus:ring-[#8E5438]/25 focus:border-[#8E5438] ${
                       fieldErrors.email
-                        ? 'border-[#8E5438]'
-                        : 'border-[#1C1B19]/12'
+                        ? "border-[#8E5438]"
+                        : "border-[#1C1B19]/12"
                     }`}
                   />
                   {fieldErrors.email && (
@@ -377,7 +396,7 @@ export function ContactSection() {
                     value={selectedEnquiryType}
                     onChange={(e) =>
                       setSelectedEnquiryType(
-                        e.target.value as ProjectEnquiryType
+                        e.target.value as ProjectEnquiryType,
                       )
                     }
                     className="w-full px-4 py-3 rounded-2xl bg-[#FAF7F2] border border-[#1C1B19]/12 text-sm text-[#1C1B19] transition-all focus:outline-none focus:ring-2 focus:ring-[#8E5438]/25 focus:border-[#8E5438]"
@@ -407,13 +426,13 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => {
                     setMessage(e.target.value);
-                    clearFieldError('message');
+                    clearFieldError("message");
                   }}
                   placeholder="Share your property type, approximate area, timeline, and style preferences..."
                   className={`w-full px-4 py-3 rounded-2xl bg-[#FAF7F2] border text-sm text-[#1C1B19] placeholder:text-[#1C1B19]/72 transition-all focus:outline-none focus:ring-2 focus:ring-[#8E5438]/25 focus:border-[#8E5438] resize-y ${
                     fieldErrors.message
-                      ? 'border-[#8E5438]'
-                      : 'border-[#1C1B19]/12'
+                      ? "border-[#8E5438]"
+                      : "border-[#1C1B19]/12"
                   }`}
                 />
                 {fieldErrors.message && (
@@ -435,7 +454,10 @@ export function ContactSection() {
                   className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#2B231D] hover:bg-[#8E5438] text-[#FAF7F2] font-mono-spec text-[11px] uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer shadow-xs"
                 >
                   <span>SEND ENQUIRY</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
             </form>
