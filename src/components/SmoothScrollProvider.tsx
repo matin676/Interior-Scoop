@@ -16,7 +16,10 @@ import { scheduleScrollRefresh } from '../utils/scrollRefresh';
 gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
-  scrollTo: (target: string | HTMLElement, hashToUpdate?: string) => void;
+  scrollTo: (
+    target: number | string | HTMLElement,
+    hashToUpdate?: string
+  ) => void;
   handleAnchorClick: (e: MouseEvent<HTMLAnchorElement>, href: string) => void;
 }
 
@@ -112,13 +115,35 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   }, [activeProjectId, loaderActive]);
 
   const scrollTo = useCallback(
-    (target: string | HTMLElement, hashToUpdate?: string) => {
+    (target: number | string | HTMLElement, hashToUpdate?: string) => {
       const lenis = lenisRef.current;
       const store = useStudioStore.getState();
 
       // Ensure case study modal is closed and Lenis is active before scrolling
       if (store.activeProjectId) {
         store.closeProjectModal();
+      }
+
+      if (typeof target === 'number') {
+        if (lenis) {
+          lenis.start();
+          lenis.scrollTo(target, {
+            duration: store.prefersReducedMotion ? 0 : 1.15,
+            immediate: store.prefersReducedMotion,
+            easing: (t: number) => 1 - Math.pow(1 - t, 4),
+          });
+        } else {
+          window.scrollTo({
+            top: target,
+            behavior: store.prefersReducedMotion ? 'auto' : 'smooth',
+          });
+        }
+
+        if (hashToUpdate !== undefined && typeof window !== 'undefined') {
+          const cleanUrl = hashToUpdate || window.location.pathname;
+          window.history.replaceState(null, '', cleanUrl);
+        }
+        return;
       }
 
       const el =

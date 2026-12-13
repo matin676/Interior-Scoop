@@ -18,6 +18,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { CalloutBanner } from './components/CalloutBanner';
 import { ContactSection } from './components/ContactSection';
 import { FooterSection } from './components/FooterSection';
+import { BackToTopButton } from './components/BackToTopButton';
 
 const ProjectCaseStudyModal = lazy(() =>
   import('./components/ProjectCaseStudyModal').then((m) => ({
@@ -160,6 +161,7 @@ export default function App() {
           <ContactSection />
         </main>
         <FooterSection />
+        <BackToTopButton />
         {activeProjectId && (
           <Suspense fallback={null}>
             <ProjectCaseStudyModal />
