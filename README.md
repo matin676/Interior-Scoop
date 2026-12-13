@@ -1,6 +1,6 @@
 # Interior Scoop (`interiorscoop.com`)
 
-Interactive portfolio and studio showcase for **Interior Scoop** — crafting warm, functional interiors for apartments, villas, and modern workspaces from consultation and 3D concept design through turnkey execution and handover.
+Interactive portfolio and studio showcase for **Interior Scoop** - crafting warm, functional interiors for apartments, villas, and modern workspaces from consultation and 3D concept design through turnkey execution and handover.
 
 ---
 
@@ -17,14 +17,14 @@ Interactive portfolio and studio showcase for **Interior Scoop** — crafting wa
 
 ## Sections Included
 
-- `#hero` — Interactive Daylight Aperture Hero & Local Time Controller
-- Stats Strip — `250+` Projects Completed, `12` Years of Experience, `40` Design Experts, `98%` Happy Clients
-- `#about` — Studio Story & Material Philosophy
-- `#services` / `#what-we-do` — 5 Core Offerings (`Living Room`, `Bedroom`, `Kitchen`, `Dining`, `Office`)
-- `#portfolio` — Recent Projects Horizontal Gallery & Room-by-Room Case Study Drawer
-- `#process` — 4-Stage Workflow (`Consultation`, `Concept & 3D`, `Execution`, `Handover`)
-- `#testimonials` — Client Kind Words
-- `#contact` — Studio Spec Sheet & Sanitized Enquiry Form (`hello@interiorscoop.com`)
+- `#hero` - Interactive Daylight Aperture Hero & Local Time Controller
+- Stats Strip - `250+` Projects Completed, `12` Years of Experience, `40` Design Experts, `98%` Happy Clients
+- `#about` - Studio Story & Material Philosophy
+- `#services` / `#what-we-do` - 5 Core Offerings (`Living Room`, `Bedroom`, `Kitchen`, `Dining`, `Office`)
+- `#portfolio` - Recent Projects Horizontal Gallery & Room-by-Room Case Study Drawer
+- `#process` - 4-Stage Workflow (`Consultation`, `Concept & 3D`, `Execution`, `Handover`)
+- `#testimonials` - Client Kind Words
+- `#contact` - Studio Spec Sheet & Sanitized Enquiry Form (`hello@interiorscoop.com`)
 
 ---
 

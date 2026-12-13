@@ -1,167 +1,167 @@
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from "react";
 
 interface ServiceFallbackPageProps {
-  mode?: 'render' | 'network';
+  mode?: "render" | "network";
   onRetry?: () => void;
 }
 
-const STUDIO_EMAIL = 'hello@interiorscoop.com';
+const STUDIO_EMAIL = "hello@interiorscoop.com";
 
 const styles: Record<string, CSSProperties> = {
   shell: {
-    minHeight: '100svh',
-    width: '100%',
-    backgroundColor: '#F6F4F0',
-    color: '#1C1B19',
+    minHeight: "100svh",
+    width: "100%",
+    backgroundColor: "#F6F4F0",
+    color: "#1C1B19",
     fontFamily:
       "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    padding: '28px 24px',
-    boxSizing: 'border-box',
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    padding: "28px 24px",
+    boxSizing: "border-box",
   },
   container: {
-    width: '100%',
-    maxWidth: '920px',
-    margin: '0 auto',
+    width: "100%",
+    maxWidth: "920px",
+    margin: "0 auto",
   },
   header: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '16px',
-    paddingBottom: '16px',
-    borderBottom: '1px solid rgba(28, 27, 25, 0.12)',
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "16px",
+    paddingBottom: "16px",
+    borderBottom: "1px solid rgba(28, 27, 25, 0.12)",
   },
   brand: {
     fontFamily: "Georgia, 'Times New Roman', serif",
-    fontSize: '26px',
-    letterSpacing: '-0.02em',
-    color: '#1C1B19',
-    textDecoration: 'none',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '10px',
+    fontSize: "26px",
+    letterSpacing: "-0.02em",
+    color: "#1C1B19",
+    textDecoration: "none",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "10px",
   },
   monoTag: {
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-    fontSize: '11px',
-    letterSpacing: '0.16em',
-    textTransform: 'uppercase',
-    color: '#8E5438',
+    fontSize: "11px",
+    letterSpacing: "0.16em",
+    textTransform: "uppercase",
+    color: "#8E5438",
   },
   main: {
-    padding: '48px 0',
+    padding: "48px 0",
   },
   heading: {
     fontFamily: "Georgia, 'Times New Roman', serif",
-    fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+    fontSize: "clamp(2rem, 5vw, 3.5rem)",
     lineHeight: 1.04,
-    letterSpacing: '-0.02em',
-    margin: '16px 0 18px',
+    letterSpacing: "-0.02em",
+    margin: "16px 0 18px",
     fontWeight: 400,
-    color: '#1C1B19',
+    color: "#1C1B19",
   },
   copy: {
-    fontSize: '16px',
+    fontSize: "16px",
     lineHeight: 1.65,
-    color: 'rgba(28, 27, 25, 0.8)',
-    maxWidth: '580px',
-    margin: '0 0 28px',
+    color: "rgba(28, 27, 25, 0.8)",
+    maxWidth: "580px",
+    margin: "0 0 28px",
   },
   actions: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '12px',
-    marginBottom: '36px',
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "12px",
+    marginBottom: "36px",
   },
   primaryBtn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '8px',
-    padding: '13px 24px',
-    borderRadius: '9999px',
-    backgroundColor: '#2B231D',
-    color: '#FAF7F2',
-    border: 'none',
-    fontSize: '13px',
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "13px 24px",
+    borderRadius: "9999px",
+    backgroundColor: "#2B231D",
+    color: "#FAF7F2",
+    border: "none",
+    fontSize: "13px",
     fontWeight: 600,
-    cursor: 'pointer',
+    cursor: "pointer",
   },
   secondaryBtn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '8px',
-    padding: '13px 22px',
-    borderRadius: '9999px',
-    backgroundColor: '#EFEAE2',
-    color: '#1C1B19',
-    border: '1px solid rgba(28, 27, 25, 0.14)',
-    fontSize: '13px',
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "13px 22px",
+    borderRadius: "9999px",
+    backgroundColor: "#EFEAE2",
+    color: "#1C1B19",
+    border: "1px solid rgba(28, 27, 25, 0.14)",
+    fontSize: "13px",
     fontWeight: 500,
-    cursor: 'pointer',
+    cursor: "pointer",
   },
   card: {
-    backgroundColor: '#EFEAE2',
-    border: '1px solid rgba(28, 27, 25, 0.12)',
-    borderRadius: '24px',
-    overflow: 'hidden',
-    maxWidth: '560px',
+    backgroundColor: "#EFEAE2",
+    border: "1px solid rgba(28, 27, 25, 0.12)",
+    borderRadius: "24px",
+    overflow: "hidden",
+    maxWidth: "560px",
   },
   cardHeader: {
-    padding: '14px 22px',
-    borderBottom: '1px solid rgba(28, 27, 25, 0.12)',
-    backgroundColor: 'rgba(250, 247, 242, 0.7)',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    padding: "14px 22px",
+    borderBottom: "1px solid rgba(28, 27, 25, 0.12)",
+    backgroundColor: "rgba(250, 247, 242, 0.7)",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   row: {
-    padding: '16px 22px',
-    borderBottom: '1px solid rgba(28, 27, 25, 0.1)',
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: '8px',
+    padding: "16px 22px",
+    borderBottom: "1px solid rgba(28, 27, 25, 0.1)",
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: "8px",
   },
   rowLast: {
-    padding: '16px 22px',
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: '8px',
+    padding: "16px 22px",
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: "8px",
   },
   rowLabel: {
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-    fontSize: '11px',
-    letterSpacing: '0.16em',
-    textTransform: 'uppercase',
-    color: 'rgba(28, 27, 25, 0.72)',
+    fontSize: "11px",
+    letterSpacing: "0.16em",
+    textTransform: "uppercase",
+    color: "rgba(28, 27, 25, 0.72)",
   },
   rowValue: {
-    fontSize: '14px',
+    fontSize: "14px",
     fontWeight: 600,
-    color: '#1C1B19',
-    textDecoration: 'none',
+    color: "#1C1B19",
+    textDecoration: "none",
   },
   footer: {
-    paddingTop: '18px',
-    borderTop: '1px solid rgba(28, 27, 25, 0.12)',
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    gap: '10px',
+    paddingTop: "18px",
+    borderTop: "1px solid rgba(28, 27, 25, 0.12)",
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    gap: "10px",
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-    fontSize: '11px',
-    color: 'rgba(28, 27, 25, 0.72)',
+    fontSize: "11px",
+    color: "rgba(28, 27, 25, 0.72)",
   },
 };
 
 export function ServiceFallbackPage({
-  mode = 'render',
+  mode = "render",
   onRetry,
 }: ServiceFallbackPageProps) {
   const [copied, setCopied] = useState(false);
@@ -171,14 +171,14 @@ export function ServiceFallbackPage({
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(STUDIO_EMAIL);
       } else {
-        const area = document.createElement('textarea');
+        const area = document.createElement("textarea");
         area.value = STUDIO_EMAIL;
-        area.setAttribute('readonly', '');
-        area.style.position = 'fixed';
-        area.style.opacity = '0';
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
         document.body.appendChild(area);
         area.select();
-        document.execCommand('copy');
+        document.execCommand("copy");
         document.body.removeChild(area);
       }
       setCopied(true);
@@ -249,28 +249,32 @@ export function ServiceFallbackPage({
             />
           </svg>
           <span>
-            Interior<span style={{ color: '#8E5438' }}>Scoop</span>
+            Interior<span style={{ color: "#8E5438" }}>Scoop</span>
           </span>
         </a>
 
         <span style={styles.monoTag}>
-          {mode === 'network' ? 'Server Unavailable' : 'Display Fallback'}
+          {mode === "network" ? "Server Unavailable" : "Display Fallback"}
         </span>
       </header>
 
       <main style={{ ...styles.container, ...styles.main }}>
         <p style={styles.monoTag}>Studio Showcase Notice</p>
         <h1 style={styles.heading}>
-          Our showcase is taking a brief pause — our studio team is right here.
+          Our showcase is taking a brief pause - our studio team is right here.
         </h1>
         <p style={styles.copy}>
-          {mode === 'network'
-            ? 'We are having trouble reaching the Interior Scoop server at the moment. You can try reloading the page or reach our design team directly below.'
-            : 'The interactive view could not be displayed cleanly on this load. Reload to try again, or contact our studio directly by email.'}
+          {mode === "network"
+            ? "We are having trouble reaching the Interior Scoop server at the moment. You can try reloading the page or reach our design team directly below."
+            : "The interactive view could not be displayed cleanly on this load. Reload to try again, or contact our studio directly by email."}
         </p>
 
         <div style={styles.actions}>
-          <button type="button" onClick={handleReload} style={styles.primaryBtn}>
+          <button
+            type="button"
+            onClick={handleReload}
+            style={styles.primaryBtn}
+          >
             <svg
               width="14"
               height="14"
@@ -308,7 +312,9 @@ export function ServiceFallbackPage({
               <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
             </svg>
             <span>
-              {copied ? 'Copied hello@interiorscoop.com' : `Copy ${STUDIO_EMAIL}`}
+              {copied
+                ? "Copied hello@interiorscoop.com"
+                : `Copy ${STUDIO_EMAIL}`}
             </span>
           </button>
         </div>
@@ -342,8 +348,8 @@ export function ServiceFallbackPage({
 
       <footer style={{ ...styles.container, ...styles.footer }}>
         <span>
-          Thoughtfully designed interiors for homes and workspaces — crafted with
-          care, delivered with trust.
+          Thoughtfully designed interiors for homes and workspaces - crafted
+          with care, delivered with trust.
         </span>
         <span>© 2026 Interior Scoop</span>
       </footer>

@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowUpRight, Compass } from 'lucide-react';
+import { useEffect, useRef } from "react";
+import { ArrowLeft, ArrowUpRight, Compass } from "lucide-react";
 
 interface NotFoundPageProps {
   onNavigateHome: (hash?: string) => void;
@@ -8,34 +8,34 @@ interface NotFoundPageProps {
 export function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
   const beamRef = useRef<HTMLDivElement>(null);
   const crosshairRef = useRef<HTMLDivElement>(null);
-  const rawBase = import.meta.env.BASE_URL ?? '/';
-  const baseHref = rawBase.startsWith('/')
-    ? rawBase.endsWith('/')
+  const rawBase = import.meta.env.BASE_URL ?? "/";
+  const baseHref = rawBase.startsWith("/")
+    ? rawBase.endsWith("/")
       ? rawBase
       : `${rawBase}/`
-    : typeof window !== 'undefined' &&
-        (window.location.pathname === '/Interior-Scoop' ||
-          window.location.pathname.startsWith('/Interior-Scoop/'))
-      ? '/Interior-Scoop/'
-      : '/';
+    : typeof window !== "undefined" &&
+        (window.location.pathname === "/Interior-Scoop" ||
+          window.location.pathname.startsWith("/Interior-Scoop/"))
+      ? "/Interior-Scoop/"
+      : "/";
 
   // Set 404 document title + robots noindex while this view is mounted
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = '404 — Space Not Found | Interior Scoop';
+    document.title = "404 - Space Not Found | Interior Scoop";
 
     let meta = document.querySelector(
-      'meta[name="robots"]'
+      'meta[name="robots"]',
     ) as HTMLMetaElement | null;
     const createdMeta = !meta;
-    const prevContent = meta?.getAttribute('content') ?? null;
+    const prevContent = meta?.getAttribute("content") ?? null;
 
     if (!meta) {
-      meta = document.createElement('meta');
-      meta.name = 'robots';
+      meta = document.createElement("meta");
+      meta.name = "robots";
       document.head.appendChild(meta);
     }
-    meta.content = 'noindex';
+    meta.content = "noindex";
 
     return () => {
       document.title = prevTitle;
@@ -52,8 +52,8 @@ export function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
   // Pointer-reactive damped daylight beam & drafting crosshair (zero setState inside rAF)
   useEffect(() => {
     const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
     const target = { x: 0, y: 0 };
@@ -75,7 +75,7 @@ export function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
         const rot = -14 + current.x * 5;
         beamRef.current.style.transform = `translate3d(${shiftX}px, ${shiftY}px, 0) rotate(${rot}deg)`;
         beamRef.current.style.opacity = String(
-          0.52 + Math.abs(current.x) * 0.14
+          0.52 + Math.abs(current.x) * 0.14,
         );
       }
 
@@ -86,11 +86,11 @@ export function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
       rafId = window.requestAnimationFrame(tick);
     };
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener("pointermove", onPointerMove);
       window.cancelAnimationFrame(rafId);
     };
   }, []);
@@ -104,7 +104,10 @@ export function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
         ref={beamRef}
         aria-hidden="true"
         className="pointer-events-none absolute -top-1/4 left-1/2 w-80 sm:w-120 h-[150%] -ml-40 sm:-ml-60 bg-linear-to-b from-[#FFFDF8]/90 via-[#EBD6BC]/35 to-transparent blur-2xl will-change-transform"
-        style={{ transform: 'translate3d(0, 0, 0) rotate(-14deg)', opacity: 0.52 }}
+        style={{
+          transform: "translate3d(0, 0, 0) rotate(-14deg)",
+          opacity: 0.52,
+        }}
       />
 
       {/* Architectural Hairline Grid */}
@@ -149,10 +152,10 @@ export function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
             </div>
 
             <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-[4.25rem] leading-[0.98] tracking-tight text-[#1C1B19]">
-              This room isn&apos;t on the{' '}
+              This room isn&apos;t on the{" "}
               <em className="italic font-normal text-[#8E5438]">
                 drawing board
-              </em>{' '}
+              </em>{" "}
               yet.
             </h1>
 
@@ -179,7 +182,7 @@ export function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
                 href={`${baseHref}#portfolio`}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigateHome('#portfolio');
+                  onNavigateHome("#portfolio");
                 }}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#EFEAE2] hover:bg-[#E4DDD2] text-[#1C1B19] text-xs font-medium hairline-border transition-colors"
               >
@@ -190,7 +193,7 @@ export function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
                 href={`${baseHref}#contact`}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigateHome('#contact');
+                  onNavigateHome("#contact");
                 }}
                 className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-[#FAF7F2] hover:bg-[#EFEAE2] text-[#1C1B19] text-xs font-medium hairline-border transition-colors"
               >
